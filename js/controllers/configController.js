@@ -42,6 +42,11 @@ const ConfigController = {
 
         <!-- Contenido del módulo -->
         <div class="config-content">
+          <section class="migration-export" aria-labelledby="migration-export-title">
+            <div><h3 id="migration-export-title">Migración</h3><p>Genera un ZIP de solo lectura con los datos reales disponibles en la API.</p></div>
+            <button class="btn btn-primary" id="migration-export-btn" onclick="ConfigController.exportMigration()">⬇️ Exportar para nueva Finanzas</button>
+          </section>
+          <div id="migration-export-result" class="migration-export-result" aria-live="polite"></div>
           ${this.currentModule.startsWith('patrimonio_') ? this.renderCategoriesSection() : ''}
           
           <div class="config-actions">
@@ -312,6 +317,18 @@ const ConfigController = {
   switchModule(modulo) {
     this.currentModule = modulo;
     this.render();
+  },
+
+  async exportMigration() {
+    const button = document.getElementById('migration-export-btn'); const result = document.getElementById('migration-export-result');
+    if (!button || !result) return;
+    button.disabled = true; button.textContent = 'Exportando...'; result.innerHTML = '<p>Consultando colecciones en la API…</p>';
+    try {
+      const { counts, failures } = await MigrationExportService.export();
+      const rows = Object.entries(counts).map(([file, count]) => `<li><code>${file}</code>: ${count} filas</li>`).join('');
+      result.innerHTML = `<p><strong>Exportación descargada.</strong></p><ul>${rows}</ul>${failures.length ? `<p class="migration-export-warning"><strong>No se pudieron obtener:</strong> ${failures.join('; ')}</p>` : '<p>Se obtuvieron todas las colecciones.</p>'}`;
+    } catch (error) { result.innerHTML = `<p class="migration-export-warning">No se pudo crear la exportación: ${error.message}</p>`; }
+    finally { button.disabled = false; button.textContent = '⬇️ Exportar para nueva Finanzas'; }
   },
 
   showAddFieldModal() {

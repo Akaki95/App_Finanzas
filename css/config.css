@@ -146,6 +146,13 @@
   box-shadow: var(--shadow);
 }
 
+.migration-export { display: flex; justify-content: space-between; align-items: center; gap: var(--spacing-md); padding: var(--spacing-lg); margin-bottom: var(--spacing-lg); background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--border-radius); }
+.migration-export h3, .migration-export p { margin: 0; }
+.migration-export p { margin-top: var(--spacing-xs); color: var(--text-secondary); }
+.migration-export-result { margin: calc(var(--spacing-lg) * -0.5) 0 var(--spacing-lg); color: var(--text-secondary); }
+.migration-export-result ul { margin: var(--spacing-sm) 0; columns: 2; }
+.migration-export-warning { color: var(--danger-color); }
+
 .config-actions {
   display: flex;
   gap: var(--spacing-md);
@@ -510,6 +517,8 @@
   .config-actions {
     flex-direction: column;
   }
+  .migration-export { flex-direction: column; align-items: flex-start; }
+  .migration-export-result ul { columns: 1; }
 
   .field-item {
     flex-direction: column;
