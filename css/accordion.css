@@ -88,11 +88,10 @@
 .accordion-content {
   max-height: 0;
   overflow: hidden;
-  transition: max-height 0.3s ease;
 }
 
 .accordion-item.is-open .accordion-content {
-  max-height: 5000px; /* Valor alto para permitir expansión completa */
+  max-height: none; /* Mostrar todos los registros, sin recortar meses largos. */
 }
 
 .accordion-content > * {
